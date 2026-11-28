@@ -1,0 +1,191 @@
+﻿NOTE: Three separate chats were used while working on this project. Two from ChatGPT, and, in the final week, Claude Code was used. Below are the responses when asked "Can you return all of the prompts that I asked to help me with this project? I'm required to disclose them for a class."
+Disclosure
+* "Can you return all of the prompts that I asked to help me with this project? I'm required to disclose them for a class."
+1. Earlier project prompts and requests
+The following are descriptions of earlier requests. Their exact original wording is not available in the conversation history I can currently retrieve.
+* Asked for help designing an aircraft-tracking application using Python and OpenSky data.
+* Asked for help calculating aircraft distance, direction, closing speed, and estimated nearest approach.
+* Asked for help fixing aircraft closing-speed calculations.
+* Asked for help expanding the aircraft tracker into a portfolio project and an Object-Oriented Design Patterns class project.
+* Asked for help incorporating object-oriented design patterns, commands, strategies, and tests into the project.
+* Asked for help renaming the project from FlightScope to JacobSky.
+* Asked for help implementing curved aircraft trajectory prediction, including turn-rate estimation and curved nearest-approach calculations.
+* Asked for help integrating the curved prediction functionality into the existing backend and frontend while preserving the existing straight-line prediction.
+* Asked for help improving prediction accuracy and implementing continuous aircraft icon animation based on predicted trajectories.
+* Asked for help creating a new dataset from live OpenSky observations to evaluate prediction accuracy.
+* Asked for help describing the project's technology stack for a LinkedIn post.
+2. Development assistance requested
+Additional assistance included:
+* Debugging Python code and interpreting test failures.
+* Writing and improving unit tests.
+* Understanding existing code before modifying it.
+* Reviewing prediction calculations and their mathematical assumptions.
+* Implementing and testing trajectory estimation.
+* Setting up and running a standalone OpenSky data collector.
+* Inspecting CSV data and calculating dataset statistics.
+* Configuring Windows power settings to allow long-running data collection.
+* Reviewing and editing project documentation and LinkedIn descriptions.
+
+
+
+
+Aviation Tracker — AI Prompt Disclosure
+1. Exact prompts recoverable from this conversation
+These are your actual messages, reproduced verbatim.
+1. "It seems like the nearest approach time isn't correct. I was watching one value for a while, and even when updated, it only moved a second or so"
+2. "Although the backend still has some small bugs, I would really like to start working on the front end for a change"
+3. "WSL Ubuntu"
+4. "actually, how do I check where it is? when I work on it I use WSL in VS code, but it might be stored on windows"
+5. "Can you return all of the prompts that I asked to help me with this project? I'm required to disclose them for a class."
+2. Earlier project-related conversations
+I can identify these earlier conversations from the available history, but cannot recover all their original prompts verbatim.
+Conversation / topic
+	Approximate date
+	Subject of assistance
+	Design Aviation Tracker
+	August 2026
+	Designing the aircraft-tracking application and its functionality
+	Fix aircraft closing speed calculation
+	August 2026
+	Debugging aircraft closing-speed calculations and flight geometry
+	Aviation tracker development
+	September–October 2026
+	Python implementation, aircraft tracking, calculations, and project development
+	Resume formatting
+	October 2026
+	Including the aviation tracker as a portfolio project
+	Frontend development
+	November 2026
+	Planning a React/TypeScript frontend and connecting it to the Python backend
+	3. Technical areas where you requested assistance
+Based on the available conversation history, these are the specific areas in which you received help:
+* OpenSky API: Retrieving aircraft state vectors and interpreting their fields.
+* Aircraft calculations: Haversine distance, compass bearings, aircraft direction relative to your location, and approach classification.
+* Closing speed: Calculating whether aircraft are getting closer or farther away using historical observations.
+* Nearest approach: Estimating the closest distance an aircraft will pass from your location and the time until that point.
+* Python OOP: Structuring the application around Aircraft, AircraftTracker, Position, and Calculator.
+* Historical tracking: Recording timestamped aircraft positions and updating aircraft state.
+* Units: Converting velocity from meters per second to miles per hour and ensuring calculations use consistent units.
+* Debugging: Investigating stale aircraft information, incorrect calculations, and timestamp handling.
+* Frontend architecture: Planning a React, TypeScript, Vite, and Leaflet-based dashboard.
+* Development environment: Setting up the frontend in WSL Ubuntu and determining where the existing project is stored.
+
+
+# AI Use in JacobSky
+
+
+This is a record of how I used Claude Code (Anthropic's AI coding assistant, run in VS Code) while building this project. Each entry describes one prompt I gave it, in chronological order, summarized from the saved session transcripts.
+
+
+- Period: 16–28 November 2026
+- Sessions: 11
+- Prompts: 67
+
+
+
+
+## 16 November 2026: setup, code review and first fixes
+
+
+1. Asked Claude to analyze the codebase and write a `CLAUDE.md` file describing the project's commands and architecture (the built-in `/init` command).
+2. Asked how it had known, when writing `CLAUDE.md`, that the project was for an OO design patterns class.
+3. Asked for a review of the whole codebase for flaws and weak areas before continuing development.
+4. Asked for a short plan of all the fixes it would recommend.
+5. Approved the plan, except for two items I chose to leave out: using a unique aircraft ID instead of the callsign, and capping the location history.
+6. Asked to restore a log file that had been deleted, and for an explanation of how to change the polling interval (I kept it at 15 seconds).
+7. Asked whether the `MockAircraft` test helper had been deleted.
+8. Asked whether some tests still depended on it.
+9. Reported that the web page was not updating when I ran the program, and asked for help finding the cause.
+10. Asked for two features: fix curved predictions that started from the plane's previous heading (so the curve came out of the side of the plane), and make the planes move smoothly on the map along their predicted paths between updates.
+11. Asked for a way to run a simulation from previously logged data instead of always using live data.
+12. Asked for a tool that records a long OpenSky session so it can later be replayed as if it were live.
+
+
+## 19 November 2026: acting on my professor's feedback
+
+
+13. Shared my professor's feedback on the project's architecture and asked which suggestions were already implemented, and what the best ones would look like.
+14. Asked to implement the first two suggestions: choosing the ranking strategy through the API (`?rank=`), and an Adapter and Factory for OpenSky data. Asked for a list of the files changed and what changed in each.
+15. Asked for a diagram showing how the parts of the project connect.
+16. Asked for a new "sort by" option that ranks aircraft by nearest predicted approach.
+17. Asked whether the new adapter validates incoming data, for example that fields that should be numbers really are.
+18. Asked to apply the suggested validation fixes, with tests.
+19. Asked to implement `UpdateAircraftCommand` and a command queue (the Command and Producer/Consumer patterns).
+20. Asked for a dashboard button to replay recorded data, with controls to speed it up.
+21. Asked what else from the professor's feedback was worth implementing.
+
+
+## 20 November 2026: prediction, observers, state and hardening
+
+
+22. Asked to implement the Prediction Strategy pattern and a `TrajectoryPredictor`, with an explanation of the changes.
+23. Asked to implement the Observer pattern on the aircraft tracker.
+24. Asked to add a prediction rule: if OpenSky reports the same heading twice in a row, use the straight-line prediction.
+25. Asked, in as few words as possible, what command persistence would do.
+26. Decided not to implement persistence, and asked for a summary of what had been implemented that day.
+27. Asked what else was on the list of possible improvements from the professor's feedback.
+28. Asked what a statistics and events panel in the frontend would look like.
+29. Asked to build those panels, except for the "system" panel.
+30. Asked for the map to hide the straight-line prediction when a curved prediction is shown.
+31. Agreed to delete a function that was no longer used.
+32. Asked to implement an aircraft lifecycle state (observed, missing, removed), where a removed aircraft can never return to another state.
+33. Asked whether anything else should be implemented or whether the project was ready, without adding features for their own sake.
+34. Asked to remove the global tracker object.
+35. Asked what "module-level" means.
+36. Asked whether the project has a DMZ.
+37. Asked for an expert-level review of the project's flaws and security holes.
+38. Asked to fix two of the findings: older position reports overwriting newer ones, and bad timestamps breaking the missing-aircraft cleanup.
+39. Asked what had changed since the last commit.
+40. Asked how the app should handle OpenSky sending far too much data, for example over 1,000 aircraft.
+41. Asked for three limits: at most 1,000 aircraft per response, a 10 MB cap on response size, and only the 150 most recent positions kept per aircraft.
+
+
+## 21 November 2026: performance, coding guidelines and presentation prep
+
+
+42. Asked why my CPU got very hot during a 60x replay, and whether the map was updating far more often than needed.
+43. Shared a set of coding guidelines and asked how well my code followed them.
+44. Asked to make the first five suggested fixes: delete dead code, fix the configuration parsing, add the `ruff` linter, log errors the frontend was silently ignoring, and remove a duplicated setting.
+45. Attached a second guidelines document and asked for the code to be checked against it.
+46. Pasted a `git status` output and asked why so many files showed as modified.
+47. Asked for help becoming an expert on the project, so I could answer any question in an interview-style presentation for my OO design patterns class and explain its design in detail.
+
+
+## 22 November 2026: presentation slides
+
+
+48. Asked for a slide presentation for the class, with diagrams and real code on the slides, and asked which tool would be used to make it.
+49. Asked for it to be made for Google Slides.
+50. Reported that the file would not open in PowerPoint or Google Slides.
+51. Reported that it still would not open.
+52. Asked what the motion states are.
+53. Asked to correct the heading tolerance described in `CLAUDE.md`.
+54. Shared my professor's presentation advice and asked for a new slideshow based on it, one that opens in Google Slides.
+
+
+## 23 November 2026: review fixes and understanding the design
+
+
+55. Shared review notes and asked for them to be implemented. These were a wrong quota comment, a heading tolerance mismatch, renaming "Factory Method" to "simple factory", and making a failing command in a batch not stop the others. Asked that `CLAUDE.md` be changed to match the code wherever they disagreed.
+56. Asked to fix the text alignment on two slides, where the text ran in a vertical line off the slide.
+57. Asked what the adapter does when OpenSky leaves a value blank, such as position, velocity or heading.
+58. Asked for a code snippet of a command and a diagram of the command batch for the presentation.
+59. Asked for an explanation of how the command queue works and which thread it lives and runs on.
+60. Asked how the worker thread knows when the queue is full.
+61. Asked for an explanation of what the `/aircraft` endpoint returns and what the frontend computes itself.
+62. Asked for a slide about the logger (the Singleton pattern).
+63. Attached a screenshot of the architecture diagram and asked whether it was still accurate.
+64. Asked for the diagram to be redrawn, keeping the same link.
+65. Asked for the diagram as a full-slide image for Google Slides.
+
+
+## 24 November 2026
+
+
+66. Asked where the ranking strategy tests are kept.
+
+
+## 27 November 2026
+
+
+67. Asked for a proper README for the project.
