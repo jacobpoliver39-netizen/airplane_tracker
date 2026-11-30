@@ -8,7 +8,7 @@ the dashboard's replay controls (see polling_service.py), or at startup
 with:
 
     JACOBSKY_REPLAY=data/recordings/opensky_20261112_150600.jsonl \
-        .venv/bin/uvicorn api:app
+        .venv/bin/python run_servers.py
 
 Optional: JACOBSKY_REPLAY_SPEED (default 1), JACOBSKY_REPLAY_START
 (seconds into the recording to start at), JACOBSKY_REPLAY_LOOP=1.

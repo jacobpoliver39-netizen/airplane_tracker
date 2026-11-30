@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1350" width="2200" height="1350">
+<title>JacobSky architecture: DMZ tier and internal tier</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B2230"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9622B"/></marker></defs>
+<rect width="2200" height="1350" fill="#FFFFFF"/>
+<rect x="20" y="20" width="2160" height="222" rx="16" fill="#FAFBFC" stroke="#D5DAE1" stroke-width="2"/>
+<text x="40" y="50" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" letter-spacing="2" fill="#4A5260">OUTSIDE</text>
+<rect x="20" y="262" width="2160" height="300" rx="16" fill="#F5F7FA" stroke="#C9D2DF" stroke-width="2"/>
+<text x="776" y="292" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" letter-spacing="2" fill="#4A5260">DMZ TIER · dmz_server.py · :8000 · public</text>
+<rect x="20" y="598" width="2160" height="598" rx="16" fill="#F4F8F6" stroke="#C6D6CD" stroke-width="2"/>
+<text x="416" y="628" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" letter-spacing="2" fill="#4A5260">INTERNAL TIER · internal_server.py · 127.0.0.1:8001 · token required on every route</text>
+<rect x="416" y="92" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="430" y="124" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">OpenSky Network</text>
+<text x="430" y="150" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">/states/all</text>
+<rect x="1120" y="48" width="1040" height="180" rx="12" fill="#EEF0F3"/>
+<text x="1136" y="75" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">FRONTEND · React + Leaflet · :5173</text>
+<rect x="1136" y="100" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1150" y="132" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">Side panels</text>
+<text x="1150" y="158" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">list, details, events,</text>
+<text x="1150" y="180" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">prediction accuracy</text>
+<rect x="1496" y="100" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="132" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">App.tsx</text>
+<text x="1510" y="158" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">polls every 5 s (500 ms</text>
+<text x="1510" y="180" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">in replay) · ReplayControls</text>
+<rect x="1856" y="100" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="132" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">AircraftMap</text>
+<text x="1870" y="158" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">AircraftLayer animates</text>
+<text x="1870" y="180" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">planes along their paths</text>
+<rect x="40" y="310" width="680" height="238" rx="12" fill="#E6EAF1"/>
+<text x="56" y="337" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">OPENSKY RELAY</text>
+<rect x="56" y="362" width="288" height="114" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="70" y="394" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">OpenSkyRelay</text>
+<text x="70" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">only code that calls OpenSky;</text>
+<text x="70" y="442" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">forwards each response;</text>
+<text x="70" y="464" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">idle during a replay</text>
+<rect x="416" y="362" width="288" height="114" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="430" y="394" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">OpenSkyClient</text>
+<text x="430" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">OAuth, 429 back-off,</text>
+<text x="430" y="442" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">10 MB size cap,</text>
+<text x="430" y="464" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">checks the response</text>
+<rect x="776" y="362" width="648" height="114" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="790" y="394" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">Not loaded in the DMZ</text>
+<text x="790" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">tracker · commands · predictor · observers</text>
+<text x="790" y="442" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">adapter · polling (a test checks sys.modules)</text>
+<text x="790" y="464" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260"></text>
+<rect x="1480" y="310" width="680" height="238" rx="12" fill="#E6EAF1"/>
+<text x="1496" y="337" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">PUBLIC API</text>
+<rect x="1496" y="362" width="288" height="114" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="394" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">public routes</text>
+<text x="1510" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">CORS: only :5173</text>
+<text x="1510" y="442" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">validates rank, limit, bodies</text>
+<text x="1510" y="464" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">X-API-Key on POST /source/*</text>
+<rect x="1856" y="362" width="288" height="114" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="394" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">InternalClient</text>
+<text x="1870" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">adds X-Internal-Token</text>
+<text x="1870" y="442" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">unreachable → 503</text>
+<text x="1870" y="464" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">token refused → 502</text>
+<rect x="2057" y="349" width="77" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="2095.5" y="367" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">PROXY</text>
+<line x1="20" y1="580" x2="2180" y2="580" stroke="#D9622B" stroke-width="3" stroke-dasharray="14 9"/>
+<rect x="830" y="566" width="540" height="28" fill="#FFFFFF"/>
+<text x="1100" y="587" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#D9622B">TRUST BOUNDARY · X-Internal-Token on every crossing</text>
+<rect x="40" y="640" width="320" height="542" rx="12" fill="#E4EBE7"/>
+<text x="56" y="667" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">LIVE INGEST · REPLAY</text>
+<rect x="400" y="640" width="320" height="542" rx="12" fill="#E4EBE7"/>
+<text x="416" y="667" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">POLLING THREAD</text>
+<rect x="760" y="640" width="320" height="542" rx="12" fill="#E4EBE7"/>
+<text x="776" y="667" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">WORKER THREAD</text>
+<rect x="1120" y="640" width="320" height="542" rx="12" fill="#E4EBE7"/>
+<text x="1136" y="667" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">SHARED STATE</text>
+<rect x="1480" y="640" width="320" height="542" rx="12" fill="#E4EBE7"/>
+<text x="1496" y="667" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">PREDICTION · RANKING</text>
+<rect x="1840" y="640" width="320" height="542" rx="12" fill="#E4EBE7"/>
+<text x="1856" y="667" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">INTERNAL API</text>
+<rect x="56" y="690" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="70" y="722" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">/internal/ingest</text>
+<text x="70" y="748" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">POST · re-validates shape</text>
+<text x="70" y="770" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">409 during a replay</text>
+<rect x="56" y="818" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="70" y="850" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">BrokerFeed</text>
+<text x="70" y="876" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">≤ 5 pending · full → 503</text>
+<rect x="56" y="946" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="70" y="978" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">BrokerFeedClient</text>
+<text x="70" y="1004" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">live source · waits ≤ 1 s</text>
+<rect x="56" y="1074" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="70" y="1106" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">ReplayOpenSkyClient</text>
+<text x="70" y="1132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">same interface</text>
+<text x="200" y="1056" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">PollingService picks one</text>
+<rect x="416" y="690" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="430" y="722" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">_poll_until_stopped</text>
+<text x="430" y="748" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">poll, submit, wait</text>
+<rect x="584" y="677" width="110" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="639.0" y="695" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">PRODUCER</text>
+<rect x="416" y="818" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="430" y="850" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">OpenSkyAdapter</text>
+<text x="430" y="876" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">arrays → feet, mph</text>
+<text x="430" y="898" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">drops malformed states</text>
+<rect x="595" y="805" width="99" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="644.5" y="823" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">ADAPTER</text>
+<rect x="416" y="946" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="430" y="978" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">AircraftObservation</text>
+<text x="430" y="1004" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">provider-neutral</text>
+<rect x="416" y="1074" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="430" y="1106" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">build_poll_commands</text>
+<text x="430" y="1132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">one batch per poll</text>
+<rect x="776" y="690" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="790" y="722" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">AircraftFactory</text>
+<text x="790" y="748" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">builds new Aircraft</text>
+<rect x="878" y="677" width="176" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="966.0" y="695" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">SIMPLE FACTORY</text>
+<rect x="776" y="818" width="288" height="136" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="790" y="850" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">CommandBatch</text>
+<text x="790" y="876" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">UpdateAircraft (one each)</text>
+<text x="790" y="898" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">RemoveMissingAircraft</text>
+<text x="790" y="920" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">RemoveLowAltitudeAircraft</text>
+<text x="790" y="942" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">lock held throughout</text>
+<rect x="955" y="805" width="99" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="1004.5" y="823" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">COMMAND</text>
+<rect x="776" y="1074" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="790" y="1106" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">TrackerWorker</text>
+<text x="790" y="1132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">runs batches in order</text>
+<rect x="944" y="1061" width="110" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="999.0" y="1079" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">CONSUMER</text>
+<rect x="1136" y="682" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1150" y="714" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">TrackerObservers</text>
+<text x="1150" y="740" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">statistics · accuracy</text>
+<text x="1150" y="762" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">geofences · closest pass</text>
+<rect x="1304" y="669" width="110" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="1359.0" y="687" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">OBSERVER</text>
+<rect x="1136" y="818" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1150" y="850" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">AircraftTracker</text>
+<text x="1150" y="876" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">all Aircraft + lock</text>
+<rect x="1315" y="805" width="99" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="1364.5" y="823" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">SUBJECT</text>
+<rect x="1136" y="946" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1150" y="978" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">Aircraft</text>
+<text x="1150" y="1004" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">current state + history</text>
+<rect x="1136" y="1074" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1150" y="1106" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">AircraftLifecycle</text>
+<text x="1150" y="1132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">Observed ↔ Missing</text>
+<text x="1150" y="1154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">→ Removed (final)</text>
+<rect x="1337" y="1061" width="77" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="1375.5" y="1079" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">STATE</text>
+<rect x="1496" y="690" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="722" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">RankingStrategy</text>
+<text x="1510" y="748" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">nearest · fastest · predicted</text>
+<rect x="1664" y="677" width="110" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="1719.0" y="695" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">STRATEGY</text>
+<rect x="1496" y="818" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="850" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">TrajectoryPredictor</text>
+<text x="1510" y="876" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">paths + accuracy scores</text>
+<rect x="1496" y="946" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="978" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">PredictionStrategy</text>
+<text x="1510" y="1004" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">straight · curved (CTRV)</text>
+<rect x="1664" y="933" width="110" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="1719.0" y="951" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">STRATEGY</text>
+<rect x="1496" y="1074" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="1106" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">Calculator</text>
+<text x="1510" y="1132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">geometry + CTRV math</text>
+<rect x="1856" y="690" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="722" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">FastAPI lifespan</text>
+<text x="1870" y="748" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">builds services;</text>
+<text x="1870" y="770" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">needs the token to start</text>
+<rect x="1856" y="830" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="862" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">PollingService</text>
+<text x="1870" y="888" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">owns polling thread + worker</text>
+<rect x="1856" y="958" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="990" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">/source</text>
+<text x="1870" y="1016" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">live, replay, speed</text>
+<rect x="1856" y="1074" width="288" height="92" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="1106" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">GET /aircraft</text>
+<text x="1870" y="1132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">/stats /events /geofences</text>
+<text x="1870" y="1154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">?rank= · predicted paths</text>
+<rect x="40" y="1216" width="1040" height="118" rx="12" fill="#EEF0F3"/>
+<text x="56" y="1243" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" letter-spacing="2" fill="#4A5260">OFFLINE TOOLS</text>
+<rect x="56" y="1252" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="70" y="1284" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">Recording</text>
+<text x="70" y="1310" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">data/recordings/*.jsonl</text>
+<rect x="416" y="1252" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="430" y="1284" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">record_opensky.py</text>
+<text x="430" y="1310" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">records live responses</text>
+<rect x="776" y="1252" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="790" y="1284" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">collect_opensky.py</text>
+<text x="790" y="1310" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">appends to a CSV</text>
+<rect x="1136" y="1252" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1150" y="1284" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">run_servers.py</text>
+<text x="1150" y="1310" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">starts both tiers · .env</text>
+<rect x="1496" y="1252" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1510" y="1284" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">config.py</text>
+<text x="1510" y="1310" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">settings + env overrides</text>
+<rect x="1856" y="1252" width="288" height="70" rx="8" fill="#FFFFFF" stroke="#C3C9D2" stroke-width="2"/>
+<text x="1870" y="1284" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1B2230">LoggingService</text>
+<text x="1870" y="1310" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#4A5260">one daily log per tier</text>
+<rect x="2013" y="1239" width="121" height="26" rx="13" fill="#FCE8F1" stroke="#C2185B" stroke-width="1.5"/>
+<text x="2073.5" y="1257" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#A3134D">SINGLETON</text>
+<polyline points="560,162 560,362" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="572.0" y="205" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">GET /states/all</text>
+<polyline points="416,419 344,419" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="380" y="407.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">states</text>
+<polyline points="1606,362 1606,192" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1594" y="300" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">JSON</text>
+<polyline points="1686,192 1686,362" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1698" y="300" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">POST + X-API-Key</text>
+<polyline points="1784,419 1856,419" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1820" y="407.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">forward</text>
+<polyline points="1496,146 1424,146" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1460" y="134.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">data</text>
+<polyline points="1784,146 1856,146" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1820" y="134.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">aircraft</text>
+<polyline points="310,476 310,690" fill="none" stroke="#D9622B" stroke-width="3" stroke-linejoin="round" marker-end="url(#aa)"/>
+<text x="322.0" y="540" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#D9622B" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">push + token</text>
+<polyline points="2000,476 2000,640" fill="none" stroke="#D9622B" stroke-width="3" stroke-linejoin="round" marker-end="url(#aa)" marker-start="url(#aa)"/>
+<text x="1988.0" y="520" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#D9622B" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">requests + token</text>
+<text x="1988.0" y="541" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#D9622B" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">JSON back</text>
+<polyline points="200,782 200,818" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="212.0" y="800" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">put</text>
+<polyline points="200,888 200,946" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="212.0" y="912" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">get_states</text>
+<polyline points="344,981 380,981 380,725 416,725" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<line x1="344" y1="1109.0" x2="380" y2="1109.0" stroke="#1B2230" stroke-width="2.5"/>
+<line x1="380" y1="1109.0" x2="380" y2="981.0" stroke="#1B2230" stroke-width="2.5"/>
+<text x="372" y="800" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2230">states</text>
+<polyline points="560,760 560,818" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="572.0" y="800" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">raw states</text>
+<polyline points="560,910 560,946" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="572.0" y="935" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">produces</text>
+<polyline points="560,1016 560,1074" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="572.0" y="1055" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">one command each</text>
+<polyline points="704,1109 776,1109" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="740" y="1097.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">submit</text>
+<polyline points="920,1074 920,954" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="932.0" y="1052" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">executes</text>
+<polyline points="920,818 920,760" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="932.0" y="795" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">new aircraft</text>
+<polyline points="1064,853 1136,853" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1100" y="841.0" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">applies</text>
+<polyline points="1280,818 1280,774" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1268.0" y="808" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">notifies</text>
+<polyline points="1280,888 1280,946" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1292.0" y="925" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">holds</text>
+<polyline points="1280,1016 1280,1074" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1292.0" y="1052" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">has</text>
+<polyline points="1424,853 1460,853 1460,725 1496,725" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1470" y="800" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">sorts with</text>
+<polyline points="1640,888 1640,946" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1652.0" y="925" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">asks each</text>
+<polyline points="1640,1016 1640,1074" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1628.0" y="1052" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">math</text>
+<polyline points="1784,725 1820,725 1820,1120 1856,1120" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<line x1="1784" y1="853.0" x2="1820" y2="853.0" stroke="#1B2230" stroke-width="2.5"/>
+<text x="1812" y="1052" text-anchor="end" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2230">sorted + paths</text>
+<polyline points="2000,782 2000,830" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="2012.0" y="815" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">starts</text>
+<polyline points="2000,958 2000,900" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="2012.0" y="945" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">switches</text>
+<polyline points="200,1252 200,1144" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="212.0" y="1205" text-anchor="start" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">frames</text>
+<polyline points="416,1287 344,1287" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="380" y="1244" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">writes</text>
+<polyline points="776,1287 704,1287" fill="none" stroke="#1B2230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="740" y="1244" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#1B2230" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">--from-csv</text>
+</svg>

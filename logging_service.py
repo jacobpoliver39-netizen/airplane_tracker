@@ -12,10 +12,14 @@ class DailyFileHandler(logging.FileHandler):
     File handler that writes to logs/jacobsky_YYYY-MM-DD.log and switches
     to a new file when the date changes, so a long-running server does
     not keep writing to the file of the day it started.
+
+    name: added to the file name (logs/jacobsky_<name>_YYYY-MM-DD.log)
+    so the DMZ and internal servers each write their own file.
     """
 
-    def __init__(self, directory, date_provider=date.today):
+    def __init__(self, directory, date_provider=date.today, name=None):
         self._directory = Path(directory)
+        self._prefix = "jacobsky" if name is None else f"jacobsky_{name}"
         self._date_provider = date_provider
         self._current_date = date_provider()
 
@@ -29,7 +33,7 @@ class DailyFileHandler(logging.FileHandler):
         return Path(self.baseFilename)
 
     def _path_for(self, log_date):
-        return self._directory / f"jacobsky_{log_date:%Y-%m-%d}.log"
+        return self._directory / f"{self._prefix}_{log_date:%Y-%m-%d}.log"
 
     def emit(self, record):
         # handle() already holds this handler's lock while calling emit().
@@ -63,12 +67,14 @@ class LoggingService:
         log_dir="logs",
         log_date=None,
         console_stream: TextIO | None = None,
+        log_name=None,
     ):
         """
         Create the shared logging service, or return the existing one.
 
         log_date pins the log file to one date (used by tests); by
-        default the file follows the current date.
+        default the file follows the current date. log_name separates
+        the files of different processes (see DailyFileHandler).
         """
         with cls._lock:
             if cls._instance is not None:
@@ -87,7 +93,7 @@ class LoggingService:
                 "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
             )
 
-            file_handler = DailyFileHandler(directory, date_provider)
+            file_handler = DailyFileHandler(directory, date_provider, name=log_name)
             file_handler.setLevel(logging.INFO)
             file_handler.setFormatter(formatter)
 

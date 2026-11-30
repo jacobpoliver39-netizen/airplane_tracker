@@ -168,3 +168,43 @@ REPLAY_SPEED = _env_float(
 )
 REPLAY_START_SECONDS = _env_float("JACOBSKY_REPLAY_START", 0.0, minimum=0)
 REPLAY_LOOP = _env_bool("JACOBSKY_REPLAY_LOOP", False)
+
+# --- Two-tier deployment: DMZ server and internal server -------------------
+#
+# The DMZ server (dmz_server.py) is the only process that talks to the
+# outside world: browsers, and the OpenSky API. The internal server
+# (internal_server.py) holds the tracker and everything behind it, listens
+# only on the loopback interface, and accepts only requests that carry
+# INTERNAL_TOKEN. run_servers.py starts both with a fresh random token.
+
+INTERNAL_HOST = _env_text("JACOBSKY_INTERNAL_HOST") or "127.0.0.1"
+INTERNAL_PORT = _env_int("JACOBSKY_INTERNAL_PORT", 8001, minimum=1, maximum=65535)
+INTERNAL_URL = (
+    _env_text("JACOBSKY_INTERNAL_URL") or f"http://{INTERNAL_HOST}:{INTERNAL_PORT}"
+)
+
+# Shared secret the DMZ sends in the X-Internal-Token header. Both servers
+# refuse to start without it.
+INTERNAL_TOKEN = _env_text("JACOBSKY_INTERNAL_TOKEN")
+
+# Timeout for one DMZ -> internal request.
+INTERNAL_REQUEST_TIMEOUT_SECONDS = _env_float(
+    "JACOBSKY_INTERNAL_TIMEOUT", 10.0, minimum=0.1
+)
+
+# Key the dashboard sends (X-API-Key) to switch the data source. Without
+# one, the DMZ refuses source changes; reading data needs no key.
+DMZ_API_KEY = _env_text("JACOBSKY_API_KEY")
+
+# OpenSky responses forwarded by the DMZ that the internal server holds
+# until its polling thread applies them. More than this are refused.
+BROKER_FEED_MAX_PENDING = 5
+
+# How long the internal polling thread waits for a forwarded response
+# before checking whether it should stop. Must stay well below the
+# polling service's stop timeout.
+BROKER_FEED_WAIT_SECONDS = 1.0
+
+# While the internal server is replaying, the DMZ does not fetch from
+# OpenSky; it checks this often whether live mode is back.
+DMZ_IDLE_CHECK_SECONDS = 2.0

@@ -7,6 +7,7 @@ import requests
 import config
 from aircraft_factory import AircraftFactory
 from aircraft_tracker import AircraftTracker
+from broker_feed import NoNewStatesError
 from command_queue import TrackerWorker
 from commands import (
     CommandBatch,
@@ -186,11 +187,7 @@ def _create_client():
 
 
 def _poll_until_stopped(client, executor, stop_event, wait_first=False):
-    logger.info(
-        "Polling OpenSky every %d s (%s access)",
-        config.POLL_INTERVAL_SECONDS,
-        "authenticated" if client.authenticated else "anonymous",
-    )
+    logger.info("Polling started with %s", type(client).__name__)
 
     if wait_first:
         _wait(stop_event, _next_wait_seconds(client))
@@ -200,6 +197,9 @@ def _poll_until_stopped(client, executor, stop_event, wait_first=False):
 
         try:
             poll_once(client, executor)
+        except NoNewStatesError:
+            # The DMZ hasn't forwarded a new response yet; not an error.
+            pass
         except OpenSkyRateLimitError as error:
             retry_after = error.retry_after_seconds
             logger.warning("%s", error)

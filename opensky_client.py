@@ -11,6 +11,25 @@ import config
 logger = logging.getLogger(__name__)
 
 
+def parse_states_response(data):
+    """
+    Check the shape of a /states/all response and return
+    (response_time, states). Raises ValueError for anything else.
+
+    Used on the response from OpenSky, and again by the internal server
+    on the payload the DMZ forwards to it.
+    """
+    if not isinstance(data, dict) or "states" not in data:
+        raise ValueError("Unexpected OpenSky response structure")
+
+    states = data["states"]
+
+    if states is not None and not isinstance(states, list):
+        raise ValueError("OpenSky states must be a list or null")
+
+    return data.get("time"), states
+
+
 class OpenSkyRateLimitError(Exception):
     """Raised when OpenSky reports that the API credits are used up."""
 
@@ -87,15 +106,7 @@ class OpenSkyClient:
         finally:
             response.close()
 
-        if not isinstance(data, dict) or "states" not in data:
-            raise ValueError("Unexpected OpenSky response structure")
-
-        states = data["states"]
-
-        if states is not None and not isinstance(states, list):
-            raise ValueError("OpenSky states must be a list or null")
-
-        return data.get("time"), states
+        return parse_states_response(data)
 
     def _request_states(self, bounding_box):
         headers = {}

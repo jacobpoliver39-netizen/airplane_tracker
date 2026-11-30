@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API_BASE_URL } from "../config";
+import { API_BASE_URL, API_KEY } from "../config";
 import type { RecordingInfo, SourceStatus } from "../types/source";
 
 // Must stay within MIN_REPLAY_SPEED..MAX_REPLAY_SPEED in config.py.
@@ -27,9 +27,13 @@ function formatSize(bytes: number): string {
 }
 
 async function post(path: string, body?: unknown): Promise<SourceStatus> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (API_KEY) headers["X-API-Key"] = API_KEY;
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 
